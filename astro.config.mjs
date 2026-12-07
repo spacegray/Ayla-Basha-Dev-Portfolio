@@ -4,10 +4,10 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // Canonical URLs, OG tags and the sitemap use `site`.
-// Set SITE_URL for a custom domain; on Vercel it falls back to the project's production URL.
+// Use the public custom domain for production metadata and allow explicit overrides.
 const site =
   process.env.SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL && `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`) ||
+  (process.env.VERCEL && 'https://aylabasha.com') ||
   'http://localhost:4321';
 
 export default defineConfig({

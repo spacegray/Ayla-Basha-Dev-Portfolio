@@ -97,7 +97,7 @@ const first = industries[0];
             </ol>
             <div class="mt-6 flex flex-wrap gap-3 text-sm">
               {p && <a href={`/work/${p.slug}/`} class="rounded-full bg-[var(--accent)] px-5 py-2.5 font-medium text-[var(--on-accent)]">Read the case study →</a>}
-              {ind.live && <a href={ind.live} target="_blank" rel="noopener" class="rounded-full border border-current px-5 py-2.5">Visit live site ↗</a>}
+              {p?.live && <a href={p.live} target="_blank" rel="noopener" class="rounded-full border border-current px-5 py-2.5">Visit live site ↗</a>}
               {p?.repo && <a href={p.repo} target="_blank" rel="noopener" class="rounded-full border border-current px-5 py-2.5">View code ↗</a>}
               {!p && <a href="#contact" class="rounded-full bg-[var(--accent)] px-5 py-2.5 font-medium text-[var(--on-accent)]">Start a project →</a>}
             </div>

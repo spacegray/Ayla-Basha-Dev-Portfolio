@@ -253,7 +253,7 @@ export const projects: Project[] = [
       'A reading app that bolds the beginning of each word. Paste a passage or import an article, adjust the emphasis, and compare both versions side by side.',
     outcome: 'Adjustable emphasis, article import and in-browser summaries.',
     tags: ['Accessibility', 'Full stack', 'Edge deploy', 'Typography'],
-    live: 'https://neurotype-reader.urbansafariwear.chatgpt.site/',
+    live: 'https://neurotypereader.com/',
     repo: 'https://github.com/spacegray/Neuro-Reader',
     cover: { src: neuroHome, alt: 'Neurotype Reader home: the headline Reading ON Flow State beside glass cards with a magnifier over the word Focus' },
     shots: [
@@ -294,6 +294,7 @@ export const projects: Project[] = [
       'A shopping discovery app for the moment before checkout: compare finds across retailers, build shopping lists, save favorites grouped by store, and put outfits together.',
     outcome: 'Compare, save and style across retailers in one place.',
     tags: ['Python', 'JavaScript', 'SQLite', 'Accessibility'],
+    live: 'https://goodfindshopping.com/',
     repo: 'https://github.com/spacegray/Goodfind',
     cover: { src: goodfindHome, alt: 'Goodfind home page: Find your kind of good, with a search bar and a model in a white sweatshirt' },
     shots: [],
@@ -313,7 +314,7 @@ export const projects: Project[] = [
       flow: ['Search or browse', 'Compare up to three', 'Save to lists and favorites', 'Group by retailer', 'Retailer link'],
       lessons: ['Label sample data honestly in the interface rather than dressing it up as real offers.'],
     },
-    todo: ['Deploy a live demo and add the link', 'Mobile screenshots'],
+    todo: ['Mobile screenshots'],
   },
 ];
 

@@ -10,7 +10,6 @@ export type Industry = {
   intro: string;
   needs: { title: string; body: string }[];
   projectSlug?: string; // links to a case study and pulls screenshots
-  live?: string;
 };
 
 export const industries: Industry[] = [
@@ -29,7 +28,6 @@ export const industries: Industry[] = [
       { title: 'Every page leads to a conversation', body: '"Request information" and "Schedule consultation" on every building and listing page.' },
     ],
     projectSlug: 'lanna-parker-real-estate',
-    live: 'https://downtownlannabrown.com/',
   },
   {
     id: 'artist',
@@ -46,7 +44,6 @@ export const industries: Industry[] = [
       { title: 'Everything in one link', body: 'Events, video, a merch shop and contact in a single site.' },
     ],
     projectSlug: 'dj-ayla-simone',
-    live: 'https://www.djaylasimone.com/',
   },
   {
     id: 'restaurant',
@@ -63,7 +60,6 @@ export const industries: Industry[] = [
       { title: 'A menu you can update yourself', body: 'Menu, hours and events live in simple data files, and search engines and maps read them correctly.' },
     ],
     projectSlug: 'malachite',
-    live: 'https://malachite-demo-sigma.vercel.app/',
   },
   {
     id: 'shop',

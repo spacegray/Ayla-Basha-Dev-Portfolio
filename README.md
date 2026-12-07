@@ -117,7 +117,7 @@ npm run build
 
 ## Deploy
 
-The build is a static `dist/` folder, deployed on Vercel and served at [aylabasha.com](https://aylabasha.com/). On Vercel, canonical URLs and the sitemap use the project's production URL automatically. For a custom domain, set `SITE_URL` (for example `https://aylabasha.com`) in the project's environment variables. To have the contact form post to a form service, set `PUBLIC_FORM_ENDPOINT`.
+The build is a static `dist/` folder, deployed on Vercel and served at [aylabasha.com](https://aylabasha.com/). On Vercel, canonical URLs and the sitemap use `https://aylabasha.com` by default. Set `SITE_URL` to override this for another deployment. To have the contact form post to a form service, set `PUBLIC_FORM_ENDPOINT`.
 
 ```bash
 npx vercel --prod
