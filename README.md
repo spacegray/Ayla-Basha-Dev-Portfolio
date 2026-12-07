@@ -4,7 +4,7 @@
 
 **Full-stack developer and designer. Client websites, mobile and web apps, and agentic AI.**
 
-[Live site](https://ayla-basha-portfolio.vercel.app) · [Case studies](#projects) · [GitHub](https://github.com/spacegray) · [LinkedIn](https://www.linkedin.com/in/aylabasha/)
+[Live site](https://aylabasha.com/) · [Case studies](#projects) · [GitHub](https://github.com/spacegray) · [LinkedIn](https://www.linkedin.com/in/aylabasha/)
 
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss&logoColor=white)
@@ -32,8 +32,8 @@ The site is static, has no UI framework runtime, and loads its WebGL hero only a
 | **Malachite** | Restaurant and lounge concept | Astro, TypeScript, Tailwind CSS, SVG | [Live](https://malachite-demo-sigma.vercel.app/) · [Code](https://github.com/spacegray/-Malachite-Restaurant) |
 | **DJ Ayla Simone** | Live artist site | Music player, events, merch shop | [Live](https://www.djaylasimone.com/) |
 | **Daypad** | iOS, Android and web app | React Native, Expo, Zustand, Reanimated | [Live](https://daypad.vercel.app/) · [Code](https://github.com/spacegray/RN-To-Do-List) |
-| **Neurotype Reader** | Web app | React 19, Vite, Cloudflare Workers, D1, Drizzle | [Live](https://neurotype-reader.urbansafariwear.chatgpt.site/) · [Code](https://github.com/spacegray/Neuro-Reader) |
-| **Goodfind** | Product in progress | Python, JavaScript, SQLite | [Code](https://github.com/spacegray/Goodfind) |
+| **Neurotype Reader** | Web app | React 19, Vite, Cloudflare Workers, D1, Drizzle | [Live](https://neurotypereader.com/) · [Code](https://github.com/spacegray/Neuro-Reader) |
+| **Goodfind** | Product in progress | Python, JavaScript, SQLite | [Live](https://goodfindshopping.com/) · [Code](https://github.com/spacegray/Goodfind) |
 
 ## Skills shown in this codebase
 
@@ -117,7 +117,7 @@ npm run build
 
 ## Deploy
 
-The build is a static `dist/` folder, deployed on Vercel at [ayla-basha-portfolio.vercel.app](https://ayla-basha-portfolio.vercel.app). On Vercel, canonical URLs and the sitemap use the project's production URL automatically. For a custom domain, set `SITE_URL` (for example `https://aylabasha.com`) in the project's environment variables. To have the contact form post to a form service, set `PUBLIC_FORM_ENDPOINT`.
+The build is a static `dist/` folder, deployed on Vercel and served at [aylabasha.com](https://aylabasha.com/). On Vercel, canonical URLs and the sitemap use the project's production URL automatically. For a custom domain, set `SITE_URL` (for example `https://aylabasha.com`) in the project's environment variables. To have the contact form post to a form service, set `PUBLIC_FORM_ENDPOINT`.
 
 ```bash
 npx vercel --prod
