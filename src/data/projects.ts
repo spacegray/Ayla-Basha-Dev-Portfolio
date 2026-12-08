@@ -69,7 +69,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'lanna-parker-real-estate',
-    title: 'Lanna Parker, JD',
+    title: 'Luxury real estate website',
     subtitle: 'Downtown San Diego condos',
     kind: 'Live client site',
     category: 'websites',

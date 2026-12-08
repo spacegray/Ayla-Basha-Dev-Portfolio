@@ -24,11 +24,11 @@ The site is static, has no UI framework runtime, and loads its WebGL hero only a
 
 ## Projects
 
-![Six project covers: Lanna Parker real estate, Malachite, DJ Ayla Simone, Daypad, Neurotype Reader and Goodfind](docs/screenshots/work-strip.webp)
+![Six project covers: a luxury real estate site, Malachite, DJ Ayla Simone, Daypad, Neurotype Reader and Goodfind](docs/screenshots/work-strip.webp)
 
 | Project | Type | Built with | Links |
 |---|---|---|---|
-| **Lanna Parker, JD** | Live client site. Designed and maintained. | Property search, building directory, local SEO | [Live](https://downtownlannabrown.com/) |
+| **Luxury real estate website** | Live client site for Lanna Parker, JD. Designed and maintained. | Property search, building directory, local SEO | [Live](https://downtownlannabrown.com/) |
 | **Malachite** | Restaurant and lounge concept | Astro, TypeScript, Tailwind CSS, SVG | [Live](https://malachite-demo-sigma.vercel.app/) · [Code](https://github.com/spacegray/-Malachite-Restaurant) |
 | **DJ Ayla Simone** | Live artist site | Music player, events, merch shop | [Live](https://www.djaylasimone.com/) |
 | **Daypad** | iOS, Android and web app | React Native, Expo, Zustand, Reanimated | [Live](https://daypad.vercel.app/) · [Code](https://github.com/spacegray/RN-To-Do-List) |
