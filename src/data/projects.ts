@@ -8,6 +8,7 @@ import aylaHome from '../assets/projects/ayla-simone-home.webp';
 import aylaMusic from '../assets/projects/ayla-simone-music.webp';
 import aylaBio from '../assets/projects/ayla-simone-bio.webp';
 import aylaBio2 from '../assets/projects/ayla-simone-bio-2.webp';
+import aylaShows from '../assets/projects/ayla-simone-shows.webp';
 import goodfindHome from '../assets/projects/goodfind-home-desktop.jpg';
 import malachiteHero from '../assets/projects/malachite-hero.webp';
 import malachitePhone from '../assets/projects/malachite-phone.webp';
@@ -168,11 +169,12 @@ export const projects: Project[] = [
     outcome: 'One link for music, bookings and merch.',
     tags: ['Web design', 'Music player', 'E-commerce', 'Responsive'],
     live: 'https://www.djaylasimone.com/',
-    cover: { src: aylaHome, alt: 'DJ Ayla Simone home page with a portrait and the artist name over a pastel gradient' },
+    cover: { src: aylaHome, alt: 'DJ Ayla Simone home page: the artist name in large type beside a photo of her at the decks, on a dark background' },
     shots: [
       { src: aylaMusic, alt: 'Latest Tracks page with the After Hours EP cover and a track player', caption: 'Music player for the After Hours EP' },
       { src: aylaBio, alt: 'Bio page titled My Life is My Music with a long artist biography', caption: 'Bio for bookers and press' },
       { src: aylaBio2, alt: 'Bio teaser with a photo in front of a vinyl wall and a Read more button', caption: 'Bio teaser on the home page' },
+      { src: aylaShows, alt: 'Upcoming shows list on the home page with dates, venues and Info buttons', caption: 'Upcoming shows on the home page' },
     ],
     caseStudy: {
       context:
