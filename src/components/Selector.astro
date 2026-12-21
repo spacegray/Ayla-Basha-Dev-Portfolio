@@ -7,12 +7,12 @@ const first = industries[0];
 ---
 <section id="building" class="theme-panel relative isolate overflow-hidden text-[var(--fg)]" data-theme={first.id} aria-labelledby="building-title">
   <!-- Theme backgrounds, crossfaded by the script below -->
-  <div class="theme-bg bg-realestate is-active" data-bg="realestate" aria-hidden="true"></div>
+  <div class:list={['theme-bg bg-realestate', { 'is-active': first.id === 'realestate' }]} data-bg="realestate" aria-hidden="true"></div>
   <div class="theme-bg" data-bg="artist" aria-hidden="true">
     <Image src={crystal} alt="" widths={[900, 1774]} sizes="100vw" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
     <div class="absolute inset-0 bg-[linear-gradient(90deg,rgba(20,3,8,.35),rgba(20,3,8,.6)_55%,rgba(20,3,8,.8))]"></div>
   </div>
-  <div class="theme-bg bg-restaurant" data-bg="restaurant" aria-hidden="true"></div>
+  <div class:list={['theme-bg bg-restaurant', { 'is-active': first.id === 'restaurant' }]} data-bg="restaurant" aria-hidden="true"></div>
   <div class="theme-bg bg-shop" data-bg="shop" aria-hidden="true"></div>
   <div class="theme-bg bg-ai" data-bg="ai" aria-hidden="true"></div>
 

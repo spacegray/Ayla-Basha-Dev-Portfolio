@@ -14,6 +14,22 @@ export type Industry = {
 
 export const industries: Industry[] = [
   {
+    id: 'restaurant',
+    label: 'Restaurant',
+    code: 'AB 19-5420',
+    swatch: 'linear-gradient(135deg,#0b3a2e,#1e6b52 60%,#c9a55b)',
+    kicker: 'Concept site · live demo',
+    title: 'Restaurant and lounge websites',
+    subtitle: 'Hours, menus and reservations',
+    intro: 'Case study: Malachite, a wood-fired kitchen and late-night lounge. What restaurants need, and how this site delivers it:',
+    needs: [
+      { title: '"Are you open?" answered first', body: 'A live Tonight card with kitchen hours, bar hours and the next free table.' },
+      { title: 'Booking without friction', body: 'Four steps from date to confirmed, one-handed on a phone, with private dining for bigger parties.' },
+      { title: 'A menu you can update yourself', body: 'Menu, hours and events live in simple data files, and search engines and maps read them correctly.' },
+    ],
+    projectSlug: 'malachite',
+  },
+  {
     id: 'realestate',
     label: 'Real estate',
     code: 'AB 16-1144',
@@ -44,22 +60,6 @@ export const industries: Industry[] = [
       { title: 'Everything in one link', body: 'Events, video, a merch shop and contact in a single site.' },
     ],
     projectSlug: 'dj-ayla-simone',
-  },
-  {
-    id: 'restaurant',
-    label: 'Restaurant',
-    code: 'AB 19-5420',
-    swatch: 'linear-gradient(135deg,#0b3a2e,#1e6b52 60%,#c9a55b)',
-    kicker: 'Concept site · live demo',
-    title: 'Restaurant and lounge websites',
-    subtitle: 'Hours, menus and reservations',
-    intro: 'Case study: Malachite, a wood-fired kitchen and late-night lounge. What restaurants need, and how this site delivers it:',
-    needs: [
-      { title: '"Are you open?" answered first', body: 'A live Tonight card with kitchen hours, bar hours and the next free table.' },
-      { title: 'Booking without friction', body: 'Four steps from date to confirmed, one-handed on a phone, with private dining for bigger parties.' },
-      { title: 'A menu you can update yourself', body: 'Menu, hours and events live in simple data files, and search engines and maps read them correctly.' },
-    ],
-    projectSlug: 'malachite',
   },
   {
     id: 'shop',

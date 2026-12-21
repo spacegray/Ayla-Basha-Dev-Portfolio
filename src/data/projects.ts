@@ -68,48 +68,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: 'lanna-parker-real-estate',
-    title: 'Luxury real estate website',
-    subtitle: 'Downtown San Diego condos',
-    kind: 'Live client site',
-    category: 'websites',
-    role: 'Design, development and ongoing maintenance',
-    year: '2025–2026',
-    chip: { name: 'GOLD SATIN', code: 'AB 16-1144', swatch: 'linear-gradient(160deg,#3a2c1e,#d7b77a 50%,#1e1812)', ink: '#fff' },
-    summary:
-      'A real estate site for a downtown San Diego condo specialist: video hero with property search, a building directory with a profile for every tower, neighborhood pages, a market snapshot and listing write-ups.',
-    outcome: 'Every building and listing page leads to a consultation.',
-    tags: ['Web design', 'IDX search', 'Local SEO', 'Maintenance'],
-    live: 'https://downtownlannabrown.com/',
-    cover: { src: lannaNight, alt: 'Lanna Parker site hero: downtown San Diego at night behind a property search panel' },
-    shots: [
-      { src: lannaDusk, alt: 'Hero at dusk over downtown San Diego with the property search panel', caption: 'Video hero with property search on top' },
-      { src: lannaDirectory, alt: 'Downtown San Diego Building Directory page with featured buildings', caption: 'Building directory' },
-      { src: lannaIcon, alt: 'Icon building profile with gallery, quick facts and a contact block', caption: 'Building profile: quick facts, gallery, tabs' },
-      { src: lannaListings, alt: 'Available listings at Icon, shown as cards with price, beds, baths and size', caption: 'Live listings for each building' },
-    ],
-    caseStudy: {
-      context:
-        'Lanna Parker, JD sells downtown San Diego condos. Buyers compare high-rises building by building, so the site needed to be the place they do that comparison, with Lanna one click away.',
-      needs: [
-        { title: 'Search that keeps buyers on the site', body: 'Property search by area, price, beds, baths and type sits on the hero, over a looping video of the city.' },
-        { title: 'Local pages that show expertise', body: 'A downtown building directory gives every tower a profile: overview, amenities, building and location tabs, quick facts, a photo gallery and its live listings.' },
-        { title: 'Every page leads to a conversation', body: '"Request information" and "Schedule consultation" sit on every building and listing page, next to Lanna’s photo.' },
-      ],
-      constraints: [
-        'Listings come from the MLS feed, so layouts had to work with whatever photos and fields each listing has.',
-        'Brokerage branding (Denny Oh & Associates, Real) has to appear alongside Lanna’s own brand.',
-        'The site is maintained over time, so new building profiles must be easy to add as the directory grows.',
-      ],
-      flow: ['MLS listing feed', 'Search and filters', 'Building profiles', 'Listing pages', 'Consultation request'],
-      lessons: [
-        'Organize by building, not only by listing, because downtown buyers compare towers before units.',
-        'Put the same contact block on every page instead of relying on one contact page.',
-      ],
-    },
-    todo: ['Platform or tools used', 'Launch date', 'Any results Lanna is happy to share (leads, traffic)'],
-  },
-  {
     slug: 'malachite',
     title: 'Malachite',
     subtitle: 'Restaurant and cocktail lounge',
@@ -154,6 +112,48 @@ export const projects: Project[] = [
         'Every feature started as a reviewed mockup before any code.',
       ],
     },
+  },
+  {
+    slug: 'lanna-parker-real-estate',
+    title: 'Luxury real estate website',
+    subtitle: 'Downtown San Diego condos',
+    kind: 'Live client site',
+    category: 'websites',
+    role: 'Design, development and ongoing maintenance',
+    year: '2025–2026',
+    chip: { name: 'GOLD SATIN', code: 'AB 16-1144', swatch: 'linear-gradient(160deg,#3a2c1e,#d7b77a 50%,#1e1812)', ink: '#fff' },
+    summary:
+      'A real estate site for a downtown San Diego condo specialist: video hero with property search, a building directory with a profile for every tower, neighborhood pages, a market snapshot and listing write-ups.',
+    outcome: 'Every building and listing page leads to a consultation.',
+    tags: ['Web design', 'IDX search', 'Local SEO', 'Maintenance'],
+    live: 'https://downtownlannabrown.com/',
+    cover: { src: lannaNight, alt: 'Lanna Parker site hero: downtown San Diego at night behind a property search panel' },
+    shots: [
+      { src: lannaDusk, alt: 'Hero at dusk over downtown San Diego with the property search panel', caption: 'Video hero with property search on top' },
+      { src: lannaDirectory, alt: 'Downtown San Diego Building Directory page with featured buildings', caption: 'Building directory' },
+      { src: lannaIcon, alt: 'Icon building profile with gallery, quick facts and a contact block', caption: 'Building profile: quick facts, gallery, tabs' },
+      { src: lannaListings, alt: 'Available listings at Icon, shown as cards with price, beds, baths and size', caption: 'Live listings for each building' },
+    ],
+    caseStudy: {
+      context:
+        'Lanna Parker, JD sells downtown San Diego condos. Buyers compare high-rises building by building, so the site needed to be the place they do that comparison, with Lanna one click away.',
+      needs: [
+        { title: 'Search that keeps buyers on the site', body: 'Property search by area, price, beds, baths and type sits on the hero, over a looping video of the city.' },
+        { title: 'Local pages that show expertise', body: 'A downtown building directory gives every tower a profile: overview, amenities, building and location tabs, quick facts, a photo gallery and its live listings.' },
+        { title: 'Every page leads to a conversation', body: '"Request information" and "Schedule consultation" sit on every building and listing page, next to Lanna’s photo.' },
+      ],
+      constraints: [
+        'Listings come from the MLS feed, so layouts had to work with whatever photos and fields each listing has.',
+        'Brokerage branding (Denny Oh & Associates, Real) has to appear alongside Lanna’s own brand.',
+        'The site is maintained over time, so new building profiles must be easy to add as the directory grows.',
+      ],
+      flow: ['MLS listing feed', 'Search and filters', 'Building profiles', 'Listing pages', 'Consultation request'],
+      lessons: [
+        'Organize by building, not only by listing, because downtown buyers compare towers before units.',
+        'Put the same contact block on every page instead of relying on one contact page.',
+      ],
+    },
+    todo: ['Platform or tools used', 'Launch date', 'Any results Lanna is happy to share (leads, traffic)'],
   },
   {
     slug: 'dj-ayla-simone',
