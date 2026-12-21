@@ -18,18 +18,17 @@
 
 ## Overview
 
-A client-first portfolio. A visitor picks what they are building (real estate, an artist site, a restaurant, a shop or app, or AI for their business), and the section re-themes itself to show what that kind of client needs and the live project that delivers it. Every project has a case study covering the problem, what it had to do, constraints, page and data flow, screens and approach.
+A client-first portfolio. A visitor picks what they are building (real estate, an artist site, a restaurant, a shop or app, or AI for their business), and the section re-themes itself to show what that kind of client needs and a relevant project. Case studies cover each project’s goals, constraints and design approach.
 
 The site is static, has no UI framework runtime, and loads its WebGL hero only after first paint.
 
 ## Projects
 
-![Six project covers: a luxury real estate site, Malachite, DJ Ayla Simone, Daypad, Neurotype Reader and Goodfind](docs/screenshots/work-strip.webp)
 
 | Project | Type | Built with | Links |
 |---|---|---|---|
-| **Luxury real estate website** | Live client site for Lanna Parker, JD. Designed and maintained. | Property search, building directory, local SEO | [Live](https://downtownlannabrown.com/) |
 | **Malachite** | Restaurant and lounge concept | Astro, TypeScript, Tailwind CSS, SVG | [Live](https://malachite-demo-sigma.vercel.app/) · [Code](https://github.com/spacegray/-Malachite-Restaurant) |
+| **Luxury real estate website** | Client project | Brand kit, personalized features, MLS integration, listing routes and links, local SEO | [Case study](https://aylabasha.com/work/real-estate-website/) |
 | **DJ Ayla Simone** | Live artist site | Music player, events, merch shop | [Live](https://www.djaylasimone.com/) |
 | **Daypad** | iOS, Android and web app | React Native, Expo, Zustand, Reanimated | [Live](https://daypad.vercel.app/) · [Code](https://github.com/spacegray/RN-To-Do-List) |
 | **Neurotype Reader** | Web app | React 19, Vite, Cloudflare Workers, D1, Drizzle | [Live](https://neurotypereader.com/) · [Code](https://github.com/spacegray/Neuro-Reader) |

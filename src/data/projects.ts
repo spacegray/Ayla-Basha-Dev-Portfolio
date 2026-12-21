@@ -1,9 +1,7 @@
 import type { ImageMetadata } from 'astro';
-import lannaNight from '../assets/projects/lanna-hero-night-skyline.webp';
-import lannaDusk from '../assets/projects/lanna-hero-dusk-balcony.webp';
-import lannaDirectory from '../assets/projects/lanna-building-directory.webp';
-import lannaIcon from '../assets/projects/lanna-building-icon.webp';
-import lannaListings from '../assets/projects/lanna-building-listings.webp';
+import realEstateIllustration from '../assets/projects/real-estate-concept.svg';
+import realEstateSearchView from '../assets/projects/real-estate-search-view.jpg';
+import realEstateDirectoryView from '../assets/projects/real-estate-directory-view.jpg';
 import aylaHome from '../assets/projects/ayla-simone-home.webp';
 import aylaMusic from '../assets/projects/ayla-simone-music.webp';
 import aylaBio from '../assets/projects/ayla-simone-bio.webp';
@@ -114,46 +112,43 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'lanna-parker-real-estate',
+    slug: 'real-estate-website',
     title: 'Luxury real estate website',
-    subtitle: 'Downtown San Diego condos',
-    kind: 'Live client site',
+    subtitle: 'Brand kit, local SEO and MLS-connected property search',
+    kind: 'Client project',
     category: 'websites',
-    role: 'Design, development and ongoing maintenance',
+    role: 'Brand direction, web design, copy and development',
     year: '2025–2026',
+    coverPosition: 'center',
     chip: { name: 'GOLD SATIN', code: 'AB 16-1144', swatch: 'linear-gradient(160deg,#3a2c1e,#d7b77a 50%,#1e1812)', ink: '#fff' },
     summary:
-      'A real estate site for a downtown San Diego condo specialist: video hero with property search, a building directory with a profile for every tower, neighborhood pages, a market snapshot and listing write-ups.',
-    outcome: 'Every building and listing page leads to a consultation.',
-    tags: ['Web design', 'IDX search', 'Local SEO', 'Maintenance'],
-    live: 'https://downtownlannabrown.com/',
-    cover: { src: lannaNight, alt: 'Lanna Parker site hero: downtown San Diego at night behind a property search panel' },
+      'I designed and built a responsive real estate site with a custom brand kit, local SEO, and MLS-connected search that features the client’s own listings alongside the broader market.',
+    outcome: 'Browse by property, building, or neighborhood.',
+    tags: ['MLS integration', 'Brand kit', 'Local SEO', 'Responsive design'],
+    cover: { src: realEstateIllustration, alt: 'Concept illustration of a real estate website, with an architectural grid and abstract page layouts' },
+    hero: { src: realEstateSearchView, alt: 'Property search form over a warm, modern interior, with a gold search button', caption: 'Cropped homepage view showing the property search interface.' },
     shots: [
-      { src: lannaDusk, alt: 'Hero at dusk over downtown San Diego with the property search panel', caption: 'Video hero with property search on top' },
-      { src: lannaDirectory, alt: 'Downtown San Diego Building Directory page with featured buildings', caption: 'Building directory' },
-      { src: lannaIcon, alt: 'Icon building profile with gallery, quick facts and a contact block', caption: 'Building profile: quick facts, gallery, tabs' },
-      { src: lannaListings, alt: 'Available listings at Icon, shown as cards with price, beds, baths and size', caption: 'Live listings for each building' },
+      { src: realEstateDirectoryView, alt: 'The building directory’s Featured Buildings section with a three-column photography grid', caption: 'Cropped view of the building directory’s featured photo grid.' },
     ],
     caseStudy: {
       context:
-        'Lanna Parker, JD sells downtown San Diego condos. Buyers compare high-rises building by building, so the site needed to be the place they do that comparison, with Lanna one click away.',
+        'I started by listening to the client’s vision for her brand and how she wanted buyers to use the site. I translated that into a custom brand kit and a responsive website that reflected her style and made it easier to explore properties, buildings, and neighborhoods, all within her existing real estate platform.',
       needs: [
-        { title: 'Search that keeps buyers on the site', body: 'Property search by area, price, beds, baths and type sits on the hero, over a looping video of the city.' },
-        { title: 'Local pages that show expertise', body: 'A downtown building directory gives every tower a profile: overview, amenities, building and location tabs, quick facts, a photo gallery and its live listings.' },
-        { title: 'Every page leads to a conversation', body: '"Request information" and "Schedule consultation" sit on every building and listing page, next to Lanna’s photo.' },
+        { title: 'MLS-connected property search', body: 'I connected the site to MLS listings so buyers can filter properties and browse the client’s own listings within the same site.' },
+        { title: 'Custom brand kit and personalized features', body: 'I created a brand kit covering typography, color and image direction, and built personalized features.' },
+        { title: 'A building directory with dedicated profiles', body: 'I designed reusable building profiles and set up page routing and links to relevant property listings.' },
+        { title: 'Neighborhood guides and local SEO', body: 'I structured building profiles and neighborhood guides around distinct topics, with descriptive headings and page metadata for local search.' },
       ],
       constraints: [
-        'Listings come from the MLS feed, so layouts had to work with whatever photos and fields each listing has.',
-        'Brokerage branding (Denny Oh & Associates, Real) has to appear alongside Lanna’s own brand.',
-        'The site is maintained over time, so new building profiles must be easy to add as the directory grows.',
+        'Listing photos and property details vary; page layouts needed to stay readable with different amounts of content.',
+        'Building profiles and neighborhood guides needed reusable layouts so new pages could be added without a redesign.',
       ],
-      flow: ['MLS listing feed', 'Search and filters', 'Building profiles', 'Listing pages', 'Consultation request'],
+      flow: ['Browse listings or guides', 'Compare details', 'Get in touch'],
       lessons: [
-        'Organize by building, not only by listing, because downtown buyers compare towers before units.',
-        'Put the same contact block on every page instead of relying on one contact page.',
+        'Use different layouts for scanning a list and reading a profile, with a shared visual system so they feel like one site.',
+        'On mobile, keep key details easy to scan and let photography support the decision rather than push the information down.',
       ],
     },
-    todo: ['Platform or tools used', 'Launch date', 'Any results Lanna is happy to share (leads, traffic)'],
   },
   {
     slug: 'dj-ayla-simone',

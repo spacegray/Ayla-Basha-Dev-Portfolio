@@ -25,10 +25,10 @@ const hero = p.hero ?? p.cover;
         <div><dt class="opacity-60">Role</dt><dd class="mt-1">{p.role}</dd></div>
         <div><dt class="opacity-60">Focus</dt><dd class="mt-1">{p.tags.join(', ')}</dd></div>
         {p.stack && <div><dt class="opacity-60">Built with</dt><dd class="mt-1">{p.stack.join(', ')}</dd></div>}
-        <div><dt class="opacity-60">Links</dt><dd class="mt-1 flex flex-wrap gap-x-4">
+        {(p.live || p.repo) && <div><dt class="opacity-60">Links</dt><dd class="mt-1 flex flex-wrap gap-x-4">
           {p.live && <a href={p.live} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center underline underline-offset-4">Live site ↗</a>}
           {p.repo && <a href={p.repo} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center underline underline-offset-4">Code on GitHub ↗</a>}
-        </dd></div>
+        </dd></div>}
       </dl>
     </header>
 
@@ -36,6 +36,7 @@ const hero = p.hero ?? p.cover;
       <div class="mx-auto max-w-6xl overflow-hidden rounded-xl shadow-[0_30px_60px_-30px_rgba(20,20,40,.5)]">
         <Image src={hero.src} alt={hero.alt} widths={[640, 1200, 1800]} sizes="(min-width:1200px) 1152px, 100vw" class="block w-full" loading="eager" />
       </div>
+      {hero.caption && <p class="mx-auto mt-3 max-w-6xl font-mono text-xs opacity-70">{hero.caption}</p>}
     </div>
 
     <div class="mx-auto grid max-w-6xl gap-16 px-5 py-16 sm:px-10 lg:grid-cols-[1fr_2fr]">
@@ -71,10 +72,10 @@ const hero = p.hero ?? p.cover;
     {p.shots.length > 0 && (
       <section class="bg-white px-5 py-16 sm:px-10" aria-labelledby="screens">
         <h2 id="screens" class="eyebrow mx-auto max-w-6xl opacity-60">Screens</h2>
-        <div class:list={['mx-auto mt-8 grid max-w-6xl gap-8', p.phoneShots ? 'grid-cols-2 md:grid-cols-4' : 'md:grid-cols-2']}>
+        <div class:list={['mx-auto mt-8 grid max-w-6xl gap-8', p.phoneShots ? 'grid-cols-2 md:grid-cols-4' : p.shots.length === 1 ? 'grid-cols-1' : 'md:grid-cols-2']}>
           {p.shots.map((s, i) => (
             <figure data-reveal style={`--i:${i % (p.phoneShots ? 4 : 2)}`}>
-              <Image src={s.src} alt={s.alt} widths={p.phoneShots ? [300, 600] : [560, 900, 1200]} sizes={p.phoneShots ? '(min-width:768px) 25vw, 50vw' : '(min-width:768px) 50vw, 100vw'} class="w-full rounded-lg border border-ink/10" loading="lazy" />
+              <Image src={s.src} alt={s.alt} widths={p.phoneShots ? [300, 600] : [560, 900, 1200]} sizes={p.phoneShots ? '(min-width:768px) 25vw, 50vw' : p.shots.length === 1 ? '(min-width:1200px) 1152px, 100vw' : '(min-width:768px) 50vw, 100vw'} class="w-full rounded-lg border border-ink/10" loading="lazy" />
               {s.caption && <figcaption class="mt-2 font-mono text-xs opacity-60">{s.caption}</figcaption>}
             </figure>
           ))}

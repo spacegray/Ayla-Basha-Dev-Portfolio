@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <linearGradient id="ground" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#231b16"/><stop offset=".58" stop-color="#453324"/><stop offset="1" stop-color="#1b1918"/></linearGradient>
+    <linearGradient id="panel" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#6c5038"/><stop offset="1" stop-color="#28211c"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#d9b783" opacity=".2"/></pattern>
+    <pattern id="facade" width="25" height="28" patternUnits="userSpaceOnUse"><path d="M1 0V28M0 27H25" fill="none" stroke="#ebd0a7" opacity=".44"/></pattern>
+  </defs>
+  <rect width="1200" height="760" fill="url(#ground)"/>
+  <rect x="45" y="45" width="1110" height="670" fill="url(#grid)" stroke="#a18462" stroke-opacity=".56"/>
+  <circle cx="600" cy="371" r="300" fill="none" stroke="#a18462" opacity=".4"/>
+  <path d="M45 211h1110M45 563h1110M600 45v670" stroke="#c7a376" opacity=".32"/>
+  <rect x="310" y="107" width="580" height="530" rx="10" fill="#181513" stroke="#d4b483" stroke-width="2"/>
+  <path d="M311 153h578" stroke="#8c7155"/>
+  <g fill="#c7a376"><circle cx="332" cy="130" r="3"/><circle cx="346" cy="130" r="3"/><circle cx="360" cy="130" r="3"/></g>
+  <rect x="330" y="172" width="540" height="286" fill="url(#panel)"/>
+  <g stroke="#dcc096" fill="url(#facade)">
+    <path d="M489 457V346l54-39v150z"/><path d="M541 457V262l87-67v262z"/><path d="M628 195l79 44v218h-79z"/><path d="M705 457V319l43-23v161z"/><path d="M748 296l69 35v126h-69z"/>
+  </g>
+  <path d="M555 292l60-47m-60 84 60-47m-60 84 60-47m-60 84 60-47m-60 84 60-47" fill="none" stroke="#dcc096" opacity=".65"/>
+  <path d="M345 396h119m-119 14h82m-82 18h98" stroke="#f1ddbd" opacity=".58"/>
+  <g fill="#322820" stroke="#8c7155"><rect x="330" y="478" width="165" height="140"/><rect x="518" y="478" width="164" height="140"/><rect x="705" y="478" width="165" height="140"/></g>
+  <g fill="url(#facade)" opacity=".76"><path d="M344 492h137v70H344zM532 492h136v70H532zM719 492h137v70H719z"/></g>
+  <path d="M345 580h76m-76 15h103m84-15h75m-75 15h102m85-15h76m-76 15h103" stroke="#dec8a6" opacity=".56"/>
+</svg>
