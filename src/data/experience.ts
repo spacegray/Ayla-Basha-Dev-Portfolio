@@ -16,7 +16,7 @@ export const experience: Role[] = [
     title: 'Web designer and developer',
     start: '2025',
     end: 'Present',
-    body: 'Designing, building and maintaining websites and apps: an independent real estate website, the DJ Ayla Simone artist site, the Malachite restaurant concept, Daypad and Neurotype Reader. Building AI agent workflows with Claude Code and MCP.',
+    body: 'Designing, building and maintaining websites and apps: the Lanna Parker real estate site, the DJ Ayla Simone artist site, the Malachite restaurant concept, Daypad and Neurotype Reader. Building AI agent workflows with Claude Code and MCP.',
     tech: ['Web design', 'JavaScript', 'Claude Code', 'MCP'],
   },
   {

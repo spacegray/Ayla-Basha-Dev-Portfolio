@@ -1,7 +1,9 @@
 import type { ImageMetadata } from 'astro';
-import realEstateIllustration from '../assets/projects/real-estate-concept.svg';
-import realEstateSearchView from '../assets/projects/real-estate-search-view.jpg';
-import realEstateDirectoryView from '../assets/projects/real-estate-directory-view.jpg';
+import lannaNight from '../assets/projects/lanna-hero-night-skyline.webp';
+import lannaDusk from '../assets/projects/lanna-hero-dusk-balcony.webp';
+import lannaInterior from '../assets/projects/lanna-hero-interior.webp';
+import lannaDirectory from '../assets/projects/lanna-building-directory.webp';
+import lannaProfile from '../assets/projects/lanna-building-icon.webp';
 import aylaHome from '../assets/projects/ayla-simone-home.webp';
 import aylaMusic from '../assets/projects/ayla-simone-music.webp';
 import aylaBio from '../assets/projects/ayla-simone-bio.webp';
@@ -113,40 +115,45 @@ export const projects: Project[] = [
   },
   {
     slug: 'real-estate-website',
-    title: 'Luxury real estate website',
-    subtitle: 'Brand kit, local SEO and MLS-connected property search',
-    kind: 'Client project',
+    title: 'Luxury Real Estate Website',
+    subtitle: 'Lanna Parker, JD · Downtown San Diego',
+    kind: 'Live client site',
     category: 'websites',
     role: 'Brand direction, web design, copy and development',
     year: '2025–2026',
     coverPosition: 'center',
     chip: { name: 'GOLD SATIN', code: 'AB 16-1144', swatch: 'linear-gradient(160deg,#3a2c1e,#d7b77a 50%,#1e1812)', ink: '#fff' },
     summary:
-      'I designed and built a responsive real estate site with a custom brand kit, local SEO, and MLS-connected search that features the client’s own listings alongside the broader market.',
-    outcome: 'Browse by property, building, or neighborhood.',
-    tags: ['MLS integration', 'Brand kit', 'Local SEO', 'Responsive design'],
-    cover: { src: realEstateIllustration, alt: 'Concept illustration of a real estate website, with an architectural grid and abstract page layouts' },
-    hero: { src: realEstateSearchView, alt: 'Property search form over a warm, modern interior, with a gold search button', caption: 'Cropped homepage view showing the property search interface.' },
+      'A custom real estate website for Lanna Parker, JD, with a cinematic landing page, MLS-connected property search, a downtown building directory, neighborhood guides and a cohesive luxury brand kit.',
+    outcome: 'Explore downtown San Diego by property, building or neighborhood.',
+    tags: ['MLS / IDX integration', 'Brand kit', 'Local SEO', 'Responsive design'],
+    live: 'https://downtownlannabrown.com/',
+    cover: { src: lannaNight, alt: 'Lanna Parker’s homepage with a downtown San Diego skyline, branded navigation and property search' },
+    hero: { src: lannaNight, alt: 'Full landing page design for Lanna Parker, showing the city at night, agent branding and property search', caption: 'Landing page: cinematic city imagery, cohesive branding and property search above the fold.' },
     shots: [
-      { src: realEstateDirectoryView, alt: 'The building directory’s Featured Buildings section with a three-column photography grid', caption: 'Cropped view of the building directory’s featured photo grid.' },
+      { src: lannaDusk, alt: 'Homepage at dusk with city views, branded navigation and a property search panel', caption: 'Landing page · video hero at dusk.' },
+      { src: lannaInterior, alt: 'Homepage video hero showing a contemporary interior and the property search controls', caption: 'Landing page · interior frame from the moving hero.' },
+      { src: lannaDirectory, alt: 'Downtown San Diego Building Directory with an architectural hero and featured building grid', caption: 'Building directory · location-focused browsing and featured buildings.' },
+      { src: lannaProfile, alt: 'Building profile with architectural photography, building overview, quick facts, image gallery and contact actions', caption: 'Building profile · reusable layout, photography, facts and inquiry actions.' },
     ],
     caseStudy: {
       context:
-        'I started by listening to the client’s vision for her brand and how she wanted buyers to use the site. I translated that into a custom brand kit and a responsive website that reflected her style and made it easier to explore properties, buildings, and neighborhoods, all within her existing real estate platform.',
+        'Lanna Parker, JD, specializes in downtown San Diego real estate. I listened to her vision and designed a website that reflects her style and business needs. Buyers can discover the character of a neighborhood, compare high-rises and find relevant properties without losing the connection to their agent.',
       needs: [
-        { title: 'MLS-connected property search', body: 'I connected the site to MLS listings so buyers can filter properties and browse the client’s own listings within the same site.' },
-        { title: 'Custom brand kit and personalized features', body: 'I created a brand kit covering typography, color and image direction, and built personalized features.' },
-        { title: 'A building directory with dedicated profiles', body: 'I designed reusable building profiles and set up page routing and links to relevant property listings.' },
-        { title: 'Neighborhood guides and local SEO', body: 'I structured building profiles and neighborhood guides around distinct topics, with descriptive headings and page metadata for local search.' },
+        { title: 'Brand identity and a cinematic first impression', body: 'I developed a cohesive brand kit with typography, a black-and-gold palette, imagery and page treatments; the moving landing-page hero pairs the downtown skyline and interiors with a property search.' },
+        { title: 'MLS-connected search and featured listings', body: 'I configured the IDX search experience within her existing real estate platform, supporting filters for location, price, property type and bedrooms, and surfacing the client’s own listings alongside broader inventory.' },
+        { title: 'A structured downtown building directory', body: 'I designed reusable building profiles with photography, overviews, quick facts and contact actions. Page routing links profiles to relevant listings, allowing buyers to compare buildings as well as individual properties.' },
+        { title: 'Local SEO and personalized features', body: 'I created neighborhood and building content with descriptive titles, headings and page metadata, built personalized features, and connected relevant pages through contextual navigation.' },
       ],
       constraints: [
-        'Listing photos and property details vary; page layouts needed to stay readable with different amounts of content.',
-        'Building profiles and neighborhood guides needed reusable layouts so new pages could be added without a redesign.',
+        'The existing real estate platform and MLS feed shaped the integration and layout choices. Listing images and details vary, so the interface needed to accommodate different content lengths.',
+        'Client and brokerage branding needed to coexist. Building profiles and neighborhood guides use reusable layouts so the site can grow over time.',
       ],
-      flow: ['Browse listings or guides', 'Compare details', 'Get in touch'],
+      flow: ['Property search or neighborhood', 'Building directory', 'Building profile', 'Relevant MLS listings', 'Contact the agent'],
       lessons: [
-        'Use different layouts for scanning a list and reading a profile, with a shared visual system so they feel like one site.',
-        'On mobile, keep key details easy to scan and let photography support the decision rather than push the information down.',
+        'Design around how people search for downtown real estate: location first, then the building, then the individual home.',
+        'A shared visual system connects the landing page, editorial guides and functional listing views without compromising readability.',
+        'Make agent contact actions accessible at the point of interest, rather than relying only on a separate contact page.',
       ],
     },
   },
