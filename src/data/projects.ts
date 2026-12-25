@@ -22,8 +22,11 @@ import daypadCalc from '../assets/projects/daypad-calc.webp';
 import daypadNotes from '../assets/projects/daypad-notes.webp';
 import daypadTour from '../assets/projects/daypad-tour.webp';
 import neuroHome from '../assets/projects/neurotype-home.webp';
+import neuroCover from '../assets/projects/neurotype-cover.webp';
 import neuroReader from '../assets/projects/neurotype-reader.webp';
-import neuroImport from '../assets/projects/neurotype-import.webp';
+import neuroExtension from '../assets/projects/neurotype-extension.webp';
+import neuroDarkLens from '../assets/projects/neurotype-lens-dark.webp';
+import neuroEditorialCover from '../assets/projects/neurotype-editorial-cover.webp';
 
 export type Shot = { src: ImageMetadata; alt: string; caption?: string };
 
@@ -251,25 +254,28 @@ export const projects: Project[] = [
     role: 'Product design and full-stack development',
     year: '2026',
     stack: ['React 19', 'TypeScript', 'Vite', 'Cloudflare Workers', 'D1', 'Drizzle ORM'],
-    coverPosition: '8% center',
+    coverPosition: 'center center',
     chip: { name: 'VIOLET INK', code: 'AB 18-3838', swatch: 'linear-gradient(160deg,#9ba8e0,#c9a7e8 50%,#7a3fa6)', ink: '#fff' },
     summary:
-      'A reading app that bolds the beginning of each word. Paste a passage or import an article, adjust the emphasis, and compare both versions side by side.',
-    outcome: 'Adjustable emphasis, article import and in-browser summaries.',
+      'A customizable reading workspace with a movable glass lens. Paste a passage or import an article, then adjust word emphasis, font, text size and appearance to make the reading experience your own.',
+    outcome: 'A movable reading lens, adjustable typography and in-browser summaries.',
     tags: ['Accessibility', 'Full stack', 'Edge deploy', 'Typography'],
     live: 'https://neurotypereader.com/',
     repo: 'https://github.com/spacegray/Neuro-Reader',
-    cover: { src: neuroHome, alt: 'Neurotype Reader home: the headline Reading ON Flow State beside glass cards with a magnifier over the word Focus' },
+    cover: { src: neuroCover, alt: 'Neurotype Reader’s sea-glass lens highlighting word beginnings on a warm ivory paper sample' },
+    hero: { src: neuroHome, alt: 'Current Neurotype Reader homepage with the Reading ON Flow State headline and interactive sea-glass reading lens' },
     shots: [
-      { src: neuroReader, alt: 'The same passage in the original and focus views, with word emphasis set to 40 percent', caption: 'One passage, two views, with a draggable divider' },
-      { src: neuroImport, alt: 'An article from the research shelf opening in the URL importer for review', caption: 'Article import with a preview before replacing the draft' },
+      { src: neuroReader, alt: 'The current reading edition showing the movable glass lens over the built-in Bionic Reading guide, with emphasis, font, size and theme controls', caption: 'A movable reading lens with adjustable bold intensity, typography and appearance' },
+      { src: neuroExtension, alt: 'The current public Chrome extension download section with a sea-glass lens illustration and the Neurotype Reader workspace heading', caption: 'Public Chrome extension download section and reading workspace typography' },
+      { src: neuroDarkLens, alt: 'Feature film frame showing the dark reading guide with an adjustable glass lens', caption: 'Feature film: move and resize the lens in dark reading mode' },
+      { src: neuroEditorialCover, alt: 'Editorial Neurotype Reader product artwork: Reading on your terms with a luminous sea-glass lens', caption: 'Editorial campaign artwork: Reading on your terms' },
     ],
     caseStudy: {
       context:
-        'Some readers focus better when the start of each word is bold. Neurotype Reader turns any passage or article into that format, and lets the reader tune it rather than accept one fixed style.',
+        'Neurotype Reader explores a different way to read: bold word beginnings beneath a movable lens, with adjustable typography and appearance. Rather than prescribe one format, the workspace lets the reader choose their preferred settings.',
       needs: [
-        { title: 'Tune it to the reader', body: 'Change emphasis, text size and color contrast while reading. Drag the divider or use the arrow keys to compare, then switch to a full-width focus view.' },
-        { title: 'Bring your own reading', body: 'Open a supported article URL or pick from a research shelf, and preview the source and word count before it replaces your draft.' },
+        { title: 'Tune it to the reader', body: 'Move or resize the lens over the passage, and adjust bold intensity, font, text size and appearance. Hide or reset the lens when you want a different reading view.' },
+        { title: 'Bring your own reading', body: 'Paste text, load a sample passage or open a supported article link. The research shelf provides related reading to explore.' },
         { title: 'The gist without an AI service', body: 'An extractive summarizer pulls up to four key sentences in their original order, running entirely in the browser.' },
       ],
       constraints: [
@@ -277,7 +283,7 @@ export const projects: Project[] = [
         'The importer checks each redirect against supported publishers before extracting text.',
         'Music search falls back to curated feeds when the YouTube API quota runs out.',
       ],
-      flow: ['Paste or import', 'Bold-prefix engine', 'Compare view', 'Focus view', 'Saved preferences (D1)'],
+      flow: ['Paste or import', 'Bold-prefix engine', 'Reading lens', 'Typography controls', 'Saved preferences (D1)'],
       lessons: [
         'Give readers controls, not a single “right” setting.',
         'Make every external service optional, so the core reader works with no keys at all.',
