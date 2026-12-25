@@ -32,7 +32,7 @@ The site is static, has no UI framework runtime, and loads its WebGL hero only a
 | **DJ Ayla Simone** | Live artist site | Music player, events, merch shop | [Live](https://www.djaylasimone.com/) |
 | **Plan & Figure** | iOS, Android and web app | React Native, Expo, Zustand, Reanimated, Supabase | [Live](https://planandfigure.com/) · [Code](https://github.com/spacegray/RN-To-Do-List) |
 | **Neurotype Reader** | Web app | React 19, Vite, Cloudflare Workers, D1, Drizzle | [Live](https://neurotypereader.com/) · [Code](https://github.com/spacegray/Neuro-Reader) |
-| **Goodfind** | Product in progress | Python, JavaScript, SQLite | [Live](https://goodfindshopping.com/) · [Code](https://github.com/spacegray/Goodfind) |
+| **Goodfind** | Product in progress | AI try-on, JavaScript, Cloudflare Workers, D1, OpenAI Images API | [Live](https://goodfindshopping.com/) · [Code](https://github.com/spacegray/Goodfind) |
 
 ## Skills shown in this codebase
 

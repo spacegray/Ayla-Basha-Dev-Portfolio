@@ -2,6 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { projects } from '../../data/projects';
+import TryOn from '../../components/TryOn.astro';
 import type { Project } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -70,6 +71,8 @@ const poster = p.video && (await getImage({ src: p.video.poster, width: 680, for
         ))}
       </ol>
     </div>
+
+    {p.slug === 'goodfind' && <TryOn />}
 
     {p.shots.length > 0 && (
       <section class="bg-white px-5 py-16 sm:px-10" aria-labelledby="screens">
