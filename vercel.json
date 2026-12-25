@@ -2,6 +2,16 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/work/daypad",
+      "destination": "/work/plan-and-figure/",
+      "permanent": true
+    },
+    {
+      "source": "/work/daypad/",
+      "destination": "/work/plan-and-figure/",
+      "permanent": true
+    },
+    {
       "source": "/work/lanna-parker-real-estate",
       "destination": "/work/real-estate-website/",
       "permanent": true

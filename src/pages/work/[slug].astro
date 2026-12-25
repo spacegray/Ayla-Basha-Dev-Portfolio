@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { projects } from '../../data/projects';
 import type { Project } from '../../data/projects';
@@ -12,6 +12,7 @@ const { project: p } = Astro.props;
 const idx = projects.findIndex((x) => x.slug === p.slug);
 const next = projects[(idx + 1) % projects.length];
 const hero = p.hero ?? p.cover;
+const poster = p.video && (await getImage({ src: p.video.poster, width: 680, format: 'webp' }));
 ---
 <Base title={`${p.title}: ${p.subtitle} | Ayla Basha`} description={p.summary}>
   <article>
@@ -83,6 +84,18 @@ const hero = p.hero ?? p.cover;
       </section>
     )}
 
+    {p.video && poster && (
+      <section class="bg-mist px-5 py-16 sm:px-10" aria-labelledby="motion">
+        <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1fr_2fr]">
+          <div>
+            <h2 id="motion" class="eyebrow opacity-60">In motion</h2>
+            <p class="mt-4 text-[clamp(1.3rem,2.4vw,1.9rem)] leading-snug tracking-[-0.01em]">{p.video.caption}</p>
+          </div>
+          <video class="mx-auto block aspect-[9/16] w-full max-w-[340px] rounded-[1.75rem] bg-white shadow-[0_30px_60px_-30px_rgba(20,20,40,.5)]" src={p.video.src} poster={poster.src} width="1080" height="1920" aria-label={p.video.label} preload="none" muted loop playsinline controls data-clip></video>
+        </div>
+      </section>
+    )}
+
     <div class="mx-auto grid max-w-6xl gap-16 px-5 py-16 sm:px-10 lg:grid-cols-[1fr_2fr]">
       <h2 class="eyebrow opacity-60">Approach</h2>
       <ul class="space-y-3 text-[clamp(1.1rem,2vw,1.4rem)] leading-snug" data-reveal>
@@ -97,3 +110,18 @@ const hero = p.hero ?? p.cover;
     </nav>
   </article>
 </Base>
+
+<script>
+  // Clips play only while on screen. With reduced motion or data saver on, they wait for the play button.
+  const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  if (!saver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('[data-clip]').forEach((v) => {
+      let auto = false; // true while we are the ones who paused it
+      let started = false;
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && (!started || auto)) { started = true; auto = false; v.play().catch(() => {}); }
+        else if (!e.isIntersecting && !v.paused) { auto = true; v.pause(); }
+      }, { threshold: 0.4 }).observe(v);
+    });
+  }
+</script>

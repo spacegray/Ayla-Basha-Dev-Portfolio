@@ -16,19 +16,23 @@ import malachiteMenu from '../assets/projects/malachite-menu.webp';
 import malachiteReserve from '../assets/projects/malachite-reserve.webp';
 import malachiteHost from '../assets/projects/malachite-host.webp';
 import malachiteBrand from '../assets/projects/malachite-brand.webp';
-import daypadOg from '../assets/projects/daypad-og.webp';
-import daypadTasks from '../assets/projects/daypad-tasks.webp';
-import daypadCalc from '../assets/projects/daypad-calc.webp';
-import daypadNotes from '../assets/projects/daypad-notes.webp';
-import daypadTour from '../assets/projects/daypad-tour.webp';
 import neuroHome from '../assets/projects/neurotype-home.webp';
 import neuroCover from '../assets/projects/neurotype-cover.webp';
 import neuroReader from '../assets/projects/neurotype-reader.webp';
 import neuroExtension from '../assets/projects/neurotype-extension.webp';
 import neuroDarkLens from '../assets/projects/neurotype-lens-dark.webp';
 import neuroEditorialCover from '../assets/projects/neurotype-editorial-cover.webp';
+import pfVertical from '../assets/projects/plan-figure-vertical.webp';
+import pfLaptop from '../assets/projects/plan-figure-laptop.webp';
+import pfHome from '../assets/projects/plan-figure-home.webp';
+import pfTasks from '../assets/projects/plan-figure-tasks.webp';
+import pfCalc from '../assets/projects/plan-figure-calc.webp';
+import pfNotes from '../assets/projects/plan-figure-notes.webp';
+import neuroVertical from '../assets/projects/neurotype-vertical.webp';
 
 export type Shot = { src: ImageMetadata; alt: string; caption?: string };
+/** A silent vertical clip in public/video. It downloads only when scrolled into view. */
+export type Clip = { src: string; poster: ImageMetadata; label: string; caption: string };
 
 /** Used by the work filter. */
 export type Category = 'websites' | 'apps';
@@ -58,6 +62,7 @@ export type Project = {
   repo?: string;
   cover: Shot;
   shots: Shot[];
+  video?: Clip;
   caseStudy: {
     context: string;
     needs: { title: string; body: string }[];
@@ -199,41 +204,42 @@ export const projects: Project[] = [
     todo: ['Platform used', 'Launch date', 'Whether to add a press-kit redesign as a before and after'],
   },
   {
-    slug: 'daypad',
-    title: 'Daypad',
+    slug: 'plan-and-figure',
+    title: 'Plan & Figure',
     subtitle: 'Tasks, calculator and notes app',
     kind: 'Mobile and web app',
     category: 'apps',
     role: 'Product design, mobile development and testing',
     year: '2026',
-    stack: ['React Native', 'Expo', 'TypeScript', 'Zustand', 'Reanimated', 'Node test runner'],
+    stack: ['React Native', 'Expo', 'TypeScript', 'Zustand', 'Reanimated', 'Supabase', 'Node test runner'],
     coverPosition: 'center top',
     phoneShots: true,
     chip: { name: 'LIME TAPE', code: 'AB 13-0550', swatch: 'linear-gradient(160deg,#faf8f3,#d8f55b 55%,#4b2bff)', ink: '#111' },
     summary:
       'One app for what you jot down in a day: tasks that understand "tomorrow 5pm #family", a calculator with a running tape you can save to a note, and notes with reminders.',
     outcome: 'Runs on iOS, Android and the web from one TypeScript codebase.',
-    tags: ['React Native', 'Natural-language input', 'Offline', 'Unit tested'],
-    live: 'https://daypad.vercel.app/',
+    tags: ['React Native', 'Natural-language input', 'Offline and sync', 'Unit tested'],
+    live: 'https://planandfigure.com/',
     repo: 'https://github.com/spacegray/RN-To-Do-List',
-    cover: { src: daypadTasks, alt: 'Daypad tasks screen in light mode with a progress bar and a task preview chip reading Tomorrow 5:00 pm, #family, High priority' },
-    hero: { src: daypadOg, alt: 'Daypad: three phone screens showing tasks, the calculator tape and notes, beside the app name' },
+    cover: { src: pfVertical, alt: 'Plan & Figure poster: the logo above three phones showing the calculator, tasks and notes screens' },
+    hero: { src: pfLaptop, alt: 'Plan & Figure landing page on a laptop, surrounded by a paper checklist, sticky notes, a pen and a binder clip' },
     shots: [
-      { src: daypadTasks, alt: 'Tasks in light mode with a typed task being parsed into a due time, tag and priority', caption: 'Quick add parses dates, times, #tags and !priority' },
-      { src: daypadCalc, alt: 'Calculator in dark mode with a running tape and Save result, Save tape, Undo and Copy buttons', caption: 'Running tape, undo step by step' },
-      { src: daypadNotes, alt: 'Notes in light mode with a pinned note holding a saved calculation', caption: 'Save a calculation straight to a note' },
-      { src: daypadTour, alt: 'Guided tour highlighting the Save result button with an explanation card', caption: 'The "?" tour explains every control' },
+      { src: pfHome, alt: 'Home screen asking What would you like to do, with Tasks, Calendar, Calc, Notes and Docs, and shortcuts to plan a trip, write a list or split a bill', caption: 'Home: one question, then straight to work' },
+      { src: pfTasks, alt: 'Tasks screen with a typed task being read as a due time, tag and priority before it is added', caption: 'Quick add parses dates, times, #tags and !priority' },
+      { src: pfCalc, alt: 'Calculator with a running tape reading 120 plus 24 is 144, divided by 4 is 36, and Save result, Save tape, Undo and Copy buttons', caption: 'Split a bill and keep the running tape' },
+      { src: pfNotes, alt: 'Notes screen with a pinned note holding a saved calculation', caption: 'Save a calculation straight to a note' },
     ],
+    video: { src: '/video/plan-and-figure-demo.mp4', poster: pfVertical, label: 'Silent demo of Plan & Figure on a phone: tasks, calculator, then notes', caption: 'Tasks, calculator and notes in 14 seconds. No sound.' },
     caseStudy: {
       context:
-        'Started in 2023 as a one-screen React Native tutorial to-do list. Version 2 is a full rebuild: new architecture, state layer, design system, features and tests, with the original commits kept in the history.',
+        'Plan & Figure (formerly Daypad) started in 2023 as a one-screen React Native tutorial to-do list. Version 2 is a full rebuild: new architecture, state layer, design system, features and tests, with the original commits kept in the history.',
       needs: [
         { title: 'Add a task as fast as you can type it', body: '"Call mom tomorrow 5pm #family !" gets its due time, tag and priority automatically, with a preview chip before you add it.' },
         { title: 'Math you can trust and reuse', body: 'Operator precedence, floating point noise removed, desk-calculator percent, 60-step undo, and one tap to save the result or the whole tape to a note.' },
         { title: 'Easy to learn', body: 'A "?" button on every screen walks through each control and explains how it works under the hood.' },
       ],
       constraints: [
-        'Works offline. All data stays on the device.',
+        'Works offline, and syncs across devices when you sign in.',
         'Reminders are native notifications on phones and a banner plus browser notification on the web, behind one shared interface.',
         'Every animation respects the system reduce-motion setting.',
       ],
@@ -270,6 +276,7 @@ export const projects: Project[] = [
       { src: neuroDarkLens, alt: 'Feature film frame showing the dark reading guide with an adjustable glass lens', caption: 'Feature film: move and resize the lens in dark reading mode' },
       { src: neuroEditorialCover, alt: 'Editorial Neurotype Reader product artwork: Reading on your terms with a luminous sea-glass lens', caption: 'Editorial campaign artwork: Reading on your terms' },
     ],
+    video: { src: '/video/neurotype-reader-demo.mp4', poster: neuroVertical, label: 'Silent demo of Neurotype Reader on a phone: the reading lens, then four color themes', caption: 'One reading lens, four themes, in 30 seconds. No sound.' },
     caseStudy: {
       context:
         'Neurotype Reader explores a different way to read: bold word beginnings beneath a movable lens, with adjustable typography and appearance. Rather than prescribe one format, the workspace lets the reader choose their preferred settings.',

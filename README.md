@@ -30,7 +30,7 @@ The site is static, has no UI framework runtime, and loads its WebGL hero only a
 | **Malachite** | Restaurant and lounge concept | Astro, TypeScript, Tailwind CSS, SVG | [Live](https://malachite-demo-sigma.vercel.app/) · [Code](https://github.com/spacegray/-Malachite-Restaurant) |
 | **Luxury real estate website** | Client project | Brand kit, personalized features, MLS integration, listing routes and links, local SEO | [Case study](https://aylabasha.com/work/real-estate-website/) |
 | **DJ Ayla Simone** | Live artist site | Music player, events, merch shop | [Live](https://www.djaylasimone.com/) |
-| **Daypad** | iOS, Android and web app | React Native, Expo, Zustand, Reanimated | [Live](https://daypad.vercel.app/) · [Code](https://github.com/spacegray/RN-To-Do-List) |
+| **Plan & Figure** | iOS, Android and web app | React Native, Expo, Zustand, Reanimated, Supabase | [Live](https://planandfigure.com/) · [Code](https://github.com/spacegray/RN-To-Do-List) |
 | **Neurotype Reader** | Web app | React 19, Vite, Cloudflare Workers, D1, Drizzle | [Live](https://neurotypereader.com/) · [Code](https://github.com/spacegray/Neuro-Reader) |
 | **Goodfind** | Product in progress | Python, JavaScript, SQLite | [Live](https://goodfindshopping.com/) · [Code](https://github.com/spacegray/Goodfind) |
 
