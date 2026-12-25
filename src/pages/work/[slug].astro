@@ -12,6 +12,7 @@ const { project: p } = Astro.props;
 const idx = projects.findIndex((x) => x.slug === p.slug);
 const next = projects[(idx + 1) % projects.length];
 const hero = p.hero ?? p.cover;
+const widePoster = p.video?.wide && (await getImage({ src: p.video.wide.poster, width: 1280, format: 'webp' }));
 const poster = p.video && (await getImage({ src: p.video.poster, width: 680, format: 'webp' }));
 ---
 <Base title={`${p.title}: ${p.subtitle} | Ayla Basha`} description={p.summary}>
@@ -75,8 +76,8 @@ const poster = p.video && (await getImage({ src: p.video.poster, width: 680, for
         <h2 id="screens" class="eyebrow mx-auto max-w-6xl opacity-60">Screens</h2>
         <div class:list={['mx-auto mt-8 grid max-w-6xl gap-8', p.phoneShots ? 'grid-cols-2 md:grid-cols-4' : p.shots.length === 1 ? 'grid-cols-1' : 'md:grid-cols-2']}>
           {p.shots.map((s, i) => (
-            <figure data-reveal style={`--i:${i % (p.phoneShots ? 4 : 2)}`}>
-              <Image src={s.src} alt={s.alt} widths={p.phoneShots ? [300, 600] : [560, 900, 1200]} sizes={p.phoneShots ? '(min-width:768px) 25vw, 50vw' : p.shots.length === 1 ? '(min-width:1200px) 1152px, 100vw' : '(min-width:768px) 50vw, 100vw'} class="w-full rounded-lg border border-ink/10" loading="lazy" />
+            <figure class:list={[s.wide && 'md:col-span-2']} data-reveal style={`--i:${i % (p.phoneShots ? 4 : 2)}`}>
+              <Image src={s.src} alt={s.alt} widths={p.phoneShots ? [300, 600] : s.wide ? [640, 1200, 1800] : [560, 900, 1200]} sizes={p.phoneShots ? '(min-width:768px) 25vw, 50vw' : p.shots.length === 1 ? '(min-width:1200px) 1152px, 100vw' : s.wide ? '(min-width:1200px) 1152px, 100vw' : '(min-width:768px) 50vw, 100vw'} class="w-full rounded-lg border border-ink/10" loading="lazy" />
               {s.caption && <figcaption class="mt-2 font-mono text-xs opacity-60">{s.caption}</figcaption>}
             </figure>
           ))}
@@ -86,12 +87,13 @@ const poster = p.video && (await getImage({ src: p.video.poster, width: 680, for
 
     {p.video && poster && (
       <section class="bg-mist px-5 py-16 sm:px-10" aria-labelledby="motion">
-        <div class="mx-auto grid max-w-6xl items-center gap-8 md:grid-cols-[1fr_2fr]">
+        <div class:list={['mx-auto grid max-w-6xl items-center gap-8', !widePoster && 'md:grid-cols-[1fr_2fr]']}>
           <div>
             <h2 id="motion" class="eyebrow opacity-60">In motion</h2>
             <p class="mt-4 text-[clamp(1.3rem,2.4vw,1.9rem)] leading-snug tracking-[-0.01em]">{p.video.caption}</p>
           </div>
-          <video class="mx-auto block aspect-[9/16] w-full max-w-[340px] rounded-[1.75rem] bg-white shadow-[0_30px_60px_-30px_rgba(20,20,40,.5)]" src={p.video.src} poster={poster.src} width="1080" height="1920" aria-label={p.video.label} preload="none" muted loop playsinline controls data-clip></video>
+          {widePoster && <video class="hidden aspect-video w-full rounded-xl bg-ink shadow-[0_30px_60px_-30px_rgba(20,20,40,.5)] md:block" src={p.video.wide!.src} poster={widePoster.src} width="1280" height="720" aria-label={p.video.label} preload="none" muted loop playsinline controls data-clip></video>}
+          <video class:list={['mx-auto block', widePoster && 'md:hidden', 'aspect-[9/16] w-full max-w-[340px] rounded-[1.75rem] bg-white shadow-[0_30px_60px_-30px_rgba(20,20,40,.5)]']} src={p.video.src} poster={poster.src} width="1080" height="1920" aria-label={p.video.label} preload="none" muted loop playsinline controls data-clip></video>
         </div>
       </section>
     )}

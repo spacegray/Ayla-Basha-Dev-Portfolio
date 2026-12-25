@@ -18,7 +18,7 @@
 
 ## Overview
 
-A client-first portfolio. A visitor picks what they are building (real estate, an artist site, a restaurant, a shop or app, or AI for their business), and the section re-themes itself to show what that kind of client needs and a relevant project. Case studies cover each project’s goals, constraints and design approach.
+A client-first portfolio. A visitor picks what they are building (real estate, an artist site, a restaurant, a shop or app, or AI for their business), and the section re-themes itself to show what that kind of client needs and a relevant project. Case studies cover each project’s goals, constraints and design approach. A brand and print section shows identity, merch and fashion concepts.
 
 The site is static, has no UI framework runtime, and loads its WebGL hero only after first paint.
 

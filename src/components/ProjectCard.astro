@@ -7,7 +7,7 @@ const { project: p, index } = Astro.props;
 <article class="chip group relative bg-white p-2.5 pb-5 text-ink" data-reveal data-category={p.category} style={`--i:${index % 3}`}>
   <div class="relative aspect-[4/5] overflow-hidden" style={`background:${p.chip.swatch}`}>
     <Image src={p.cover.src} alt={p.cover.alt} widths={[400, 700]} sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 90vw" class="shot absolute inset-0 h-full w-full object-cover" style={`object-position:${p.coverPosition ?? 'center top'}`} loading="lazy" />
-    <span class="absolute left-3 top-3 rounded-full bg-white/85 px-2.5 py-1 font-mono text-[10px]">{p.kind}</span>
+    <span class:list={['absolute top-3', p.labelRight ? 'right-3' : 'left-3', 'rounded-full bg-white/85 px-2.5 py-1 font-mono text-[10px]']}>{p.kind}</span>
   </div>
   <div class="px-1.5">
     <p class="mt-4 text-sm font-bold tracking-wide">{p.chip.name}</p>

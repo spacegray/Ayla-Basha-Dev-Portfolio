@@ -17,9 +17,7 @@ import malachiteReserve from '../assets/projects/malachite-reserve.webp';
 import malachiteHost from '../assets/projects/malachite-host.webp';
 import malachiteBrand from '../assets/projects/malachite-brand.webp';
 import neuroHome from '../assets/projects/neurotype-home.webp';
-import neuroCover from '../assets/projects/neurotype-cover.webp';
 import neuroReader from '../assets/projects/neurotype-reader.webp';
-import neuroExtension from '../assets/projects/neurotype-extension.webp';
 import neuroDarkLens from '../assets/projects/neurotype-lens-dark.webp';
 import neuroEditorialCover from '../assets/projects/neurotype-editorial-cover.webp';
 import pfVertical from '../assets/projects/plan-figure-vertical.webp';
@@ -28,11 +26,17 @@ import pfHome from '../assets/projects/plan-figure-home.webp';
 import pfTasks from '../assets/projects/plan-figure-tasks.webp';
 import pfCalc from '../assets/projects/plan-figure-calc.webp';
 import pfNotes from '../assets/projects/plan-figure-notes.webp';
+import neuroFilm from '../assets/projects/neurotype-film.webp';
+import neuroPhones from '../assets/projects/neurotype-phone-pair.webp';
+import goodfindDevices from '../assets/projects/goodfind-devices.webp';
+import goodfindVertical from '../assets/projects/goodfind-vertical.webp';
+import malachiteDevices from '../assets/projects/malachite-devices.webp';
+import malachiteFlow from '../assets/projects/malachite-flow.webp';
 import neuroVertical from '../assets/projects/neurotype-vertical.webp';
 
-export type Shot = { src: ImageMetadata; alt: string; caption?: string };
+export type Shot = { src: ImageMetadata; alt: string; caption?: string; wide?: boolean /* spans the full row */ };
 /** A silent vertical clip in public/video. It downloads only when scrolled into view. */
-export type Clip = { src: string; poster: ImageMetadata; label: string; caption: string };
+export type Clip = { src: string; poster: ImageMetadata; label: string; caption: string; wide?: { src: string; poster: ImageMetadata } };
 
 /** Used by the work filter. */
 export type Category = 'websites' | 'apps';
@@ -52,7 +56,10 @@ export type Project = {
   year: string;
   stack?: string[]; // "Built with" on the case study; omitted where the platform isn't confirmed
   coverPosition?: string; // CSS object-position for the card image
+  labelRight?: boolean; // card label on the right, when the cover has a logo top left
   hero?: Shot; // wide image for the case-study header; defaults to cover
+  preview?: Shot; // plain screenshot for the browser frame on the home page, when the hero is a device mockup
+  deviceHero?: boolean; // hero already shows devices, so skip the browser frame around it
   phoneShots?: boolean; // tall phone screenshots: shown four across
   chip: { name: string; code: string; swatch: string; ink: string };
   summary: string;
@@ -92,8 +99,10 @@ export const projects: Project[] = [
     live: 'https://malachite-demo-sigma.vercel.app/',
     repo: 'https://github.com/spacegray/-Malachite-Restaurant',
     cover: { src: malachitePhone, alt: 'Malachite on a phone: a gold vaulted dining room with a chandelier, the headline and an Opens 5 pm today status line' },
-    hero: { src: malachiteHero, alt: 'Malachite home page: a gold-tiled vaulted dining room, the headline "Dinner by firelight. Drinks till late." and a Tonight card with hours and the next free table' },
+    hero: { src: malachiteDevices, alt: 'Malachite on a desktop, tablet and phone: the firelit home page, the reservation calendar and the photo menu' },
+    preview: { src: malachiteHero, alt: 'Malachite home page: a gold-tiled vaulted dining room, the headline "Dinner by firelight. Drinks till late." and a Tonight card with hours and the next free table' },
     shots: [
+      { src: malachiteFlow, wide: true, alt: 'Six phone screens in order: first look, photo menu, pick a date, pick a time, your details and confirmed', caption: 'From first look to a booked table on a phone' },
       { src: malachiteMenu, alt: 'Dinner menu with Charred octopus highlighted: the plate glows in the photo under a gold label with its price', caption: 'Hover or tap a dish and it lights up in the photo' },
       { src: malachiteReserve, alt: 'Reservation section with a month calendar, a grid of times and a guest details form', caption: 'Four-step booking with live availability' },
       { src: malachiteHost, alt: 'Host stand with covers by time, guest status controls and the reservation list', caption: 'Host stand: covers by time, seated and no-show, CSV export' },
@@ -260,7 +269,8 @@ export const projects: Project[] = [
     role: 'Product design and full-stack development',
     year: '2026',
     stack: ['React 19', 'TypeScript', 'Vite', 'Cloudflare Workers', 'D1', 'Drizzle ORM'],
-    coverPosition: 'center center',
+    coverPosition: 'center top',
+    labelRight: true,
     chip: { name: 'VIOLET INK', code: 'AB 18-3838', swatch: 'linear-gradient(160deg,#9ba8e0,#c9a7e8 50%,#7a3fa6)', ink: '#fff' },
     summary:
       'A customizable reading workspace with a movable glass lens. Paste a passage or import an article, then adjust word emphasis, font, text size and appearance to make the reading experience your own.',
@@ -268,15 +278,15 @@ export const projects: Project[] = [
     tags: ['Accessibility', 'Full stack', 'Edge deploy', 'Typography'],
     live: 'https://neurotypereader.com/',
     repo: 'https://github.com/spacegray/Neuro-Reader',
-    cover: { src: neuroCover, alt: 'Neurotype Reader’s sea-glass lens highlighting word beginnings on a warm ivory paper sample' },
+    cover: { src: neuroVertical, alt: 'Neurotype Reader poster: A little emphasis, above a paper page where a green glass lens bolds the start of each word' },
     hero: { src: neuroHome, alt: 'Current Neurotype Reader homepage with the Reading ON Flow State headline and interactive sea-glass reading lens' },
     shots: [
       { src: neuroReader, alt: 'The current reading edition showing the movable glass lens over the built-in Bionic Reading guide, with emphasis, font, size and theme controls', caption: 'A movable reading lens with adjustable bold intensity, typography and appearance' },
-      { src: neuroExtension, alt: 'The current public Chrome extension download section with a sea-glass lens illustration and the Neurotype Reader workspace heading', caption: 'Public Chrome extension download section and reading workspace typography' },
+      { src: neuroPhones, alt: 'Two phone views: the reading lens over a paper page, and the Chrome extension section headed Your lens. Everyday reading.', caption: 'On a phone: the lens, and the Chrome extension section' },
       { src: neuroDarkLens, alt: 'Feature film frame showing the dark reading guide with an adjustable glass lens', caption: 'Feature film: move and resize the lens in dark reading mode' },
       { src: neuroEditorialCover, alt: 'Editorial Neurotype Reader product artwork: Reading on your terms with a luminous sea-glass lens', caption: 'Editorial campaign artwork: Reading on your terms' },
     ],
-    video: { src: '/video/neurotype-reader-demo.mp4', poster: neuroVertical, label: 'Silent demo of Neurotype Reader on a phone: the reading lens, then four color themes', caption: 'One reading lens, four themes, in 30 seconds. No sound.' },
+    video: { src: '/video/neurotype-reader-demo.mp4', poster: neuroVertical, wide: { src: '/video/neurotype-reader-film.mp4', poster: neuroFilm }, label: 'Silent tour of Neurotype Reader: the reading lens, color themes, the Chrome extension, article search and focus audio', caption: 'The lens, themes, Chrome extension and focus audio in under a minute. No sound.' },
     caseStudy: {
       context:
         'Neurotype Reader explores a different way to read: bold word beginnings beneath a movable lens, with adjustable typography and appearance. Rather than prescribe one format, the workspace lets the reader choose their preferred settings.',
@@ -313,8 +323,12 @@ export const projects: Project[] = [
     tags: ['Python', 'JavaScript', 'SQLite', 'Accessibility'],
     live: 'https://goodfindshopping.com/',
     repo: 'https://github.com/spacegray/Goodfind',
-    cover: { src: goodfindHome, alt: 'Goodfind home page: Find your kind of good, with a search bar and a model in a white sweatshirt' },
-    shots: [],
+    cover: { src: goodfindVertical, alt: 'Goodfind on a tablet and phone: a shopping list with a sweatshirt, cargo pants, sneakers and a bag, and a page of curated finds' },
+    deviceHero: true,
+    hero: { src: goodfindDevices, alt: 'Goodfind on a laptop, tablet and phone: the Find your kind of good home page, a shopping list and The good edit' },
+    shots: [
+      { src: goodfindHome, wide: true, alt: 'Goodfind home page: Find your kind of good, with a search bar and a model in a white sweatshirt', caption: 'Home page: search, popular finds and the edit' },
+    ],
     caseStudy: {
       context:
         'Shoppers bounce between retailer tabs to compare the same idea. Goodfind brings those finds into one space so people can compare, save and plan before they buy.',
