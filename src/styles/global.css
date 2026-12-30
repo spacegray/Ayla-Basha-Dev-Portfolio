@@ -82,7 +82,7 @@
   transition: opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1);
   transition-delay: calc(var(--i, 0) * 90ms);
 }
-[data-reveal].is-in { opacity: 1; transform: none; }
+[data-reveal].is-in, [data-reveal]:focus-within { opacity: 1; transform: none; }
 .no-js [data-reveal] { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -109,3 +109,8 @@
 .bg-restaurant { background: radial-gradient(70% 60% at 25% 20%, rgba(60,160,120,.3), transparent 70%), repeating-linear-gradient(95deg, #0b3a2e 0 14px, #0f4a3a 22px, #0b3a2e 34px); }
 .bg-shop { background: radial-gradient(80% 70% at 80% 10%, #5a2430 0, #3b1620 50%, #22090f 100%); }
 .bg-ai { background: radial-gradient(40% 50% at 95% 0%, #ff6b1a 0 60%, transparent 61%), #1b2bd6; }
+
+/* CrewStack campaign grade: non-destructive warm, muted film treatment. */
+.crewstack-film {
+  filter: contrast(1.06) saturate(.84) sepia(.10) brightness(1.02);
+}

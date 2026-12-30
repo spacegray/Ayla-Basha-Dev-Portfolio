@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/projects';
+interface Props { project: Project; index: number }
+const { project: p, index } = Astro.props;
+const preview = p.preview ?? p.hero ?? p.cover;
+const proof = p.caseStudy.verification?.filter((v) =>
+  p.slug === 'signal-desk'
+    ? ['Unit + integration checks', 'Chrome browser suites'].includes(v.label)
+    : ['Tests passed', 'Authored evaluation cases'].includes(v.label)
+) ?? [];
+---
+<article
+  class:list={['engineering-card group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white text-ink', p.inDevelopment && 'development-card md:col-span-2']}
+  data-reveal
+  data-category={p.category}
+  style={`--i:${index}`}
+>
+  <a
+    href={`/work/${p.slug}/`}
+    class="preview relative block overflow-hidden"
+    aria-label={`Read the ${p.title} ${p.inDevelopment ? "project overview" : "case study"}`}
+    style={`background:${p.chip.swatch}`}
+  >
+    <Image
+        src={preview.src}
+        alt={preview.alt}
+        widths={[480, 768, 1200]}
+        sizes={p.inDevelopment ? "(min-width: 768px) 52vw, 90vw" : "(min-width: 768px) 45vw, 90vw"}
+        class:list={["preview-image", p.slug === "crewstack" && "crewstack-film"]}
+        loading="lazy"
+    />
+  </a>
+  <div class="flex flex-1 flex-col p-5 sm:p-7">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+      <span class:list={["font-mono", p.inDevelopment && "rounded-full bg-[#edf2df] px-2.5 py-1 text-[#31482c]"]}>{p.kind}</span>
+      <span aria-hidden="true" class="opacity-30">·</span>
+      <span class="opacity-65">{p.year}</span>
+    </div>
+    <h4 class="mt-4 text-[clamp(2rem,3vw,2.9rem)] leading-none font-medium tracking-[-0.045em]">
+      <a href={`/work/${p.slug}/`} class="hover:text-blue">{p.title}</a>
+    </h4>
+    <p class="serif-accent mt-2 text-xl leading-tight">{p.subtitle}</p>
+    <p class="mt-4 text-base leading-relaxed text-ink/75">{p.summary}</p>
+    {proof.length > 0 && <dl class="my-5 grid grid-cols-2 divide-x divide-ink/15 border-y border-ink/15 py-4">
+      {proof.map((metric) => (
+        <div class="min-w-0 first:pr-3 last:pl-3">
+          <dt class="text-xs leading-snug text-ink/70">{metric.label}</dt>
+          <dd class="mt-1 text-[clamp(1.65rem,3vw,2.3rem)] leading-none font-medium tracking-tight">{metric.value}</dd>
+        </div>
+      ))}
+    </dl>}
+    <ul class:list={["mb-5 flex flex-wrap gap-1.5", proof.length === 0 && "mt-5"]} aria-label="Technical focus">
+      {p.tags.slice(0, 3).map((tag) => <li class="rounded bg-mist px-2 py-1 font-mono text-[11px]">{tag}</li>)}
+    </ul>
+    <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2">
+      <a href={`/work/${p.slug}/`} class="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-medium text-white transition hover:bg-blue">
+        {p.inDevelopment ? "Explore project" : "View case study"} <span aria-hidden="true" class="ml-3">→</span>
+      </a>
+      {p.inviteHref && <a href={p.inviteHref} class="inline-flex min-h-11 items-center rounded-full border border-ink/25 px-5 text-sm font-medium transition hover:border-ink hover:bg-mist">Request invite <span aria-hidden="true" class="ml-2">↗</span></a>}
+      {p.live && <a href={p.live} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center text-sm font-medium underline decoration-ink/30 underline-offset-4 hover:text-blue">Try public demo<span class="sr-only"> (opens in a new tab)</span></a>}
+    </div>
+  </div>
+</article>
+<style>
+  .engineering-card { box-shadow: 0 22px 48px -32px rgba(30,30,60,.5); }
+  .engineering-card[hidden] { display: none; }
+  .preview { aspect-ratio: 16/10; }
+  .preview-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .5s ease; }
+  .preview:hover .preview-image { transform: scale(1.025); }
+  @media (min-width: 768px) {
+    .development-card { display: grid; grid-template-columns: 1.15fr 1fr; }
+    .development-card .preview { min-height: 100%; aspect-ratio: auto; }
+    .development-card .preview-image { position: absolute; inset: 0; }
+  }
+  .development-card[hidden] { display: none; }
+  @media (prefers-reduced-motion: reduce) { .preview-image { transition: none; } }
+</style>
