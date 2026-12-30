@@ -2,12 +2,10 @@
 export type Role = {
   company: string;
   title: string;
-  start: string;
-  end: string;
   location?: string;
   body: string;
   tech: string[];
-};
+} & ({ start: string; end: string; period?: never } | { period: string; start?: never; end?: never });
 
 export const experience: Role[] = [
   {
@@ -22,8 +20,7 @@ export const experience: Role[] = [
   {
     company: 'Light Patterns',
     title: 'Software Engineer',
-    start: 'Jun 2025',
-    end: 'TBD', // TODO: Ayla to confirm end date (LinkedIn still says Present).
+    period: 'Past project',
     location: 'Remote',
     body: 'Consultancy helping companies align their digital presence with business goals. Web and mobile apps with React, JavaScript and React Native.',
     tech: ['React', 'React Native', 'JavaScript'],
