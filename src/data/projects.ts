@@ -425,15 +425,15 @@ export const projects: Project[] = [
     tags: ['React Native', 'Natural-language input', 'Offline and sync', 'Unit tested'],
     live: 'https://planandfigure.com/',
     repo: 'https://github.com/spacegray/RN-To-Do-List',
-    cover: { src: pfVertical, alt: 'Plan & Figure poster: the logo above three phones showing the calculator, tasks and notes screens' },
-    hero: { src: pfLaptop, alt: 'Plan & Figure landing page on a laptop, surrounded by a paper checklist, sticky notes, a pen and a binder clip' },
+    cover: { src: pfVertical, alt: 'Plan & Figure poster: the logo and a leather planner above three phones showing the calculator, tasks and notes screens' },
+    hero: { src: pfLaptop, alt: 'Plan & Figure on a laptop and a phone: a planner page of tasks beside the week ahead, and a calculator with its running tape' },
     shots: [
-      { src: pfHome, alt: 'Home screen asking What would you like to do, with Tasks, Calendar, Calc, Notes and Docs, and shortcuts to plan a trip, write a list or split a bill', caption: 'Home: one question, then straight to work' },
+      { src: pfHome, alt: 'Home screen with a leather planner and the question What would you like to do, above Tasks, Calendar, Calc, Notes and Docs, and shortcuts to plan a trip, write a list, split a bill or convert', caption: 'Home: one question, then straight to work' },
       { src: pfTasks, alt: 'Tasks screen with a typed task being read as a due time, tag and priority before it is added', caption: 'Quick add parses dates, times, #tags and !priority' },
-      { src: pfCalc, alt: 'Calculator with a running tape reading 120 plus 24 is 144, divided by 4 is 36, and Save result, Save tape, Undo and Copy buttons', caption: 'Split a bill and keep the running tape' },
+      { src: pfCalc, alt: 'Calculator with a running tape reading 120 plus 24 is 144, divided by 4 is 36, and Save, Tip, percent off, Undo and Copy buttons', caption: 'Split a bill and keep the running tape' },
       { src: pfNotes, alt: 'Notes screen with a pinned note holding a saved calculation', caption: 'Save a calculation straight to a note' },
     ],
-    video: { src: '/video/plan-and-figure-demo.mp4', poster: pfVertical, label: 'Silent demo of Plan & Figure on a phone: tasks, calculator, then notes', caption: 'Tasks, calculator and notes in 14 seconds. No sound.' },
+    video: { src: '/video/plan-and-figure-demo.mp4', poster: pfVertical, label: 'Silent demo of Plan & Figure on a phone: adding and checking off a task, splitting a bill, saving it to a note, then the docs templates', caption: 'Add a task, split a bill and save it to a note in 22 seconds. No sound.' },
     caseStudy: {
       context:
         'Plan & Figure (formerly Daypad) started in 2023 as a one-screen React Native tutorial to-do list. Version 2 is a full rebuild: new architecture, state layer, design system, features and tests, with the original commits kept in the history.',
